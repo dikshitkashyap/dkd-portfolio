@@ -51,3 +51,54 @@ if (caseStudy) {
   else window.addEventListener('load', measureProgress);
   measureProgress();
 }
+
+// Load and animate project films only after their accordion is opened in view.
+document.querySelectorAll('[data-project-preview]').forEach(video => {
+  const project = video.closest('details.project');
+  const toggle = video.parentElement.querySelector('[data-preview-toggle]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let inView = false;
+  let userPaused = false;
+  let manualPlay = false;
+  video.muted = true;
+  video.loop = true;
+  video.autoplay = false;
+  function updateButton() {
+    const playing = !video.paused;
+    const label = `${playing ? 'Pause' : 'Play'} project preview`;
+    toggle.setAttribute('aria-label', label);
+    toggle.setAttribute('aria-pressed', String(playing));
+    toggle.querySelector('[data-preview-icon]').textContent = playing ? 'Ⅱ' : '▶';
+    toggle.querySelector('[data-preview-label]').textContent = label;
+  }
+  function load() {
+    const source = video.querySelector('source[data-src]');
+    if (source && !source.hasAttribute('src')) { source.src = source.dataset.src; video.load(); }
+  }
+  function updatePlayback() {
+    if (project.open && inView && !document.hidden && !userPaused && (!reducedMotion.matches || manualPlay)) {
+      load(); video.play().catch(() => {});
+    } else video.pause();
+  }
+  new IntersectionObserver(entries => { inView = entries[0].isIntersecting; updatePlayback(); }, {threshold:0.15}).observe(video);
+  project.addEventListener('toggle', updatePlayback);
+  document.addEventListener('visibilitychange', updatePlayback);
+  reducedMotion.addEventListener('change', () => { manualPlay = false; updatePlayback(); });
+  video.addEventListener('play', updateButton);
+  video.addEventListener('pause', updateButton);
+  toggle.addEventListener('click', event => {
+    event.stopPropagation();
+    userPaused = !video.paused;
+    if (!userPaused) manualPlay = true;
+    updatePlayback();
+  });
+  updateButton();
+});
+
+// The unfinished study shows status without opening an accordion or page.
+document.querySelectorAll('[data-project-pending]').forEach(button => {
+  const status = button.closest('.project-pending-status');
+  button.addEventListener('click', () => status.toggleAttribute('data-show-message'));
+  button.addEventListener('keydown', event => { if (event.key === 'Escape') { status.removeAttribute('data-show-message'); button.blur(); } });
+  document.addEventListener('click', event => { if (!status.contains(event.target)) status.removeAttribute('data-show-message'); });
+});

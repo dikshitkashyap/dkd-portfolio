@@ -32,3 +32,22 @@
  .fieldwork-photo{flex:var(--photo-ratio) 1 0%;min-width:0}
  .fieldwork-photo img{width:100%;height:auto;max-width:100%}
 }
+
+/* BBPS homepage preview reuses the original V1 blueprint video. */
+.project-video-preview{padding:0;position:relative;overflow:hidden;min-height:320px;background:#0c3041;background-image:linear-gradient(#21495b88 1px,transparent 1px),linear-gradient(90deg,#21495b88 1px,transparent 1px);background-size:28px 28px}
+.project-video-preview video{display:block;width:100%;height:100%;max-height:580px;object-fit:contain;pointer-events:none}
+.preview-motion-toggle{position:absolute;right:15px;bottom:15px;z-index:3;display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid #7894a5;border-radius:50%;background:#0c3041e8;color:#eff5fa;cursor:pointer;font-size:13px;line-height:1}
+.preview-motion-toggle:hover{background:#21495b}.preview-motion-toggle[aria-busy=true]{opacity:.6}
+@media(max-width:760px){.project-video-preview{min-height:0;aspect-ratio:16/10;order:-1}.project-video-preview video{height:100%;max-height:none}.preview-motion-toggle{width:40px;height:40px;right:12px;bottom:12px}}
+
+.project-video-preview{min-width:0;max-width:100%}
+@media(max-width:760px){.project-video-preview{aspect-ratio:4/5}.project-video-preview video{object-fit:cover}}
+
+/* Unfinished study: status only, with no accordion or navigation target. */
+.project-pending-row{display:grid;grid-template-columns:58px 1fr 170px 24px;gap:20px;align-items:center;padding:21px 0}
+.project-pending-row h3{font-size:30px;font-weight:650;letter-spacing:-1px;line-height:1.2;margin:0}
+.project-pending-status{position:relative;justify-self:end}
+.project-pending-button{font:inherit;font-size:11px;line-height:1.5;letter-spacing:.2px;color:var(--muted);padding:7px 11px;background:transparent;border:1px solid var(--line);cursor:help;white-space:nowrap}
+.project-pending-message{position:absolute;right:0;top:calc(100% + 9px);z-index:8;width:225px;padding:11px 13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:13px;line-height:1.5;box-shadow:0 6px 18px #00000012;visibility:hidden;opacity:0;pointer-events:none}
+.project-pending-status:hover .project-pending-message,.project-pending-status:focus-within .project-pending-message,.project-pending-status[data-show-message] .project-pending-message{visibility:visible;opacity:1}
+@media(max-width:760px){.project-pending-row{grid-template-columns:25px 1fr 15px;gap:12px;padding:20px 0}.project-pending-row h3{font-size:23px;letter-spacing:-.6px}.project-pending-row>.index{grid-row:1/3;align-self:start;padding-top:4px}.project-pending-status{grid-column:2;justify-self:start}.project-pending-button{font-size:11px;padding:6px 9px}.project-pending-message{left:0;right:auto;width:220px}}
